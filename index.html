@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ҳисобкунаки касбии хишт</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#2c3e50,#3498db);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin:6px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#219150;
+}
+
+.result{
+    margin-top:15px;
+    background:#f4f4f4;
+    padding:10px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Ҳисобкунаки хишт</h2>
+
+<input type="number" id="wallLength" placeholder="Дарозии девор (метр)">
+<input type="number" id="wallHeight" placeholder="Баландии девор (метр)">
+<input type="number" id="brickLength" placeholder="Дарозии хишт (см)">
+<input type="number" id="brickHeight" placeholder="Баландии хишт (см)">
+<input type="number" id="brickPrice" placeholder="Нархи як хишт">
+
+<button onclick="calculate()">Ҳисоб кардан</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate(){
+
+    let wallLength = parseFloat(document.getElementById("wallLength").value);
+    let wallHeight = parseFloat(document.getElementById("wallHeight").value);
+    let brickLength = parseFloat(document.getElementById("brickLength").value) / 100;
+    let brickHeight = parseFloat(document.getElementById("brickHeight").value) / 100;
+    let brickPrice = parseFloat(document.getElementById("brickPrice").value);
+
+    if(!wallLength || !wallHeight || !brickLength || !brickHeight || !brickPrice){
+        document.getElementById("result").innerHTML="Лутфан ҳамаи маълумотро пур кунед!";
+        return;
+    }
+
+    let wallArea = wallLength * wallHeight;
+    let brickArea = brickLength * brickHeight;
+
+    let bricksNeeded = wallArea / brickArea;
+
+    bricksNeeded = Math.ceil(bricksNeeded * 1.05); // +5% запас
+
+    let totalCost = bricksNeeded * brickPrice;
+
+    document.getElementById("result").innerHTML =
+        "Масоҳати девор: " + wallArea.toFixed(2) + " м² <br>" +
+        "Шумораи хишт (бо 5% захира): " + bricksNeeded + " дона <br>" +
+        "Маблағи умумӣ: " + totalCost.toFixed(2);
+}
+</script>
+
+</body>
+</html>
